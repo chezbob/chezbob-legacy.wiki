@@ -24,7 +24,7 @@ Assuming the cashless driver, has exactly three functions:
 #### To `soda_server`
 
 * `send_selection(soda_id)`: tells `soda_server` someone pressed one of the front soda buttons.
-** Response: dispense or not.
+    * Response: dispense or not.
 * `notify_dispense(soda_id)`: tells `soda_server` a soda was successfully dispensed.
 
 Something that should be tracked over a whole `send_selection->response->notify_dispense` chain is the user ID, to avoid any edge cases involving logging out mid-dispense. Could also make the dispense command something `soda_server` requests, and have it hold on to the current user until the response is received and handled.
@@ -44,7 +44,7 @@ This now has to handle polling all the peripherals, initializing them, and overa
 * `notify_coin_deposit(amount)`: tells `soda_server` that coins have been deposited.
 * (Optional) `notify_cash_rejected():` tells `soda_server` that someone tried to deposit money and the automatic verifiers rejected it.
 * `bill_escrowed()`: tells `soda_server` that a bill's been put in escrow.
-** Response: cash or reject
+    * Response: cash or reject
 * `notify_bill_deposit(amount)`: tells `soda_server` that cash has been deposited.
 * `notify_logout()`: tells `soda_server` someone pushed the logout button.
 
