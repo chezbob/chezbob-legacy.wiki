@@ -62,3 +62,4 @@ Again, for the whole `bill_escrowed->response->notify_bill_deposit` flow, the us
 * [P115e specification](http://www.jcasystems.com/images/p115slave.pdf)
 * [qibixx MDB specification](https://www.qibixx.com/fileadmin/user_upload/documentation/QIBIXX_MDB-USB_Interface_MS_Product_Documentation.pdf)
 * [qibixx online docs](https://docs.qibixx.com/qibixx-documentation/qibixx-documentation) (This is probably the more useful of the two, and we should update the qibixx to the latest firmware. It would vastly simplify `vdb_server` to use the built-in cashless driver that the current firmware version seems to have.)
+* [PyUSB](https://github.com/pyusb/pyusb), a library similar to libusb implemented in pure Python. If the qibixx is only showing one tty endpoint now, could use this to split the device into two streams (assuming that it's not even simpler and can be done by just testing the first character on reads).
